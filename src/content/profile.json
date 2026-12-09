@@ -1,26 +1,26 @@
 {
-  "name": "Your Name Here",
-  "bio": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque libero perferendis, laudantium saepe id neque praesentium quae dignissimos ex provident aut assumenda ratione nemo dicta ullam, dolores voluptate laborum explicabo.",
+  "name": "Evelina Tischenko",
+  "bio": "This is the end of internet stress. My goal is to create websites, applications, and so much more that is easy to navigate for everyone. Gone are the days when your clients call customer support, furious because they couldn't navigate your website. If you're ready to streamline your work, your website, or your app, you have come to the right place.",
   "links": [
     {
-      "label": "Website",
-      "href": "#",
-      "icon": "/images/icons/website.svg"
+      "label": "Website (Work in Progress)",
+      "href": "#"
+    
     },
     {
-      "label": "Social",
-      "href": "#",
-      "icon": "/images/icons/social.svg"
+      "label": "Instagram",
+      "href": "https://www.instagram.com/evelinatdesigns/"
+    
     },
     {
       "label": "GitHub",
-      "href": "#",
-      "icon": "/images/icons/github.svg"
+      "href": "https://github.com/EvelinaTischenko"
+    
     },
     {
       "label": "Contact",
-      "href": "mailto:you@example.com",
-      "icon": "/images/icons/contact.svg"
+      "href": "mailto:evelinatdesigns@gmail.com"
+      
     }
   ]
 }

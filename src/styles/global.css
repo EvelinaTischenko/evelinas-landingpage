@@ -2,11 +2,33 @@
 
 @layer components {
   .link {
-    @apply flex items-center justify-center gap-3 rounded-lg border border-neutral-200 bg-white px-4 py-3 font-medium transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:bg-neutral-800;
+    @apply flex items-center justify-center gap-3 border border-neutral-200 bg-white px-4 py-3 font-medium transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-blue-950 dark:bg-neutral-900 dark:hover:bg-neutral-800;
   }
 
-  /* Icon sits to the left of the label; shrink-0 keeps it square when the label wraps. */
+  /* Icon sits to the left of the label; shrink-0 keeps it square when the label wraps.
   .link-icon {
     @apply size-5 shrink-0 object-contain;
-  }
+  } */
+}
+
+body {
+  background-color: #D7E4EA;
+  color: #072c53;
+}
+
+.profile-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.link {
+  background-color: #d7e4ea00;
+  font-family: "Bespoke Sans", sans-serif;
+  font-weight: 500;
+}
+
+.paper-bg {
+  /* background-color: #f3ead7; */
+  background-image: url("public/images/icons/paper-texture.jpg");
+  background-repeat: repeat;
+  /* background-blend-mode: multiply; */
 }
