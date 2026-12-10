@@ -1,0 +1,150 @@
+---
+import { createReader } from '@keystatic/core/reader';
+import keystaticConfig from '../../keystatic.config';
+import Layout from '../layouts/Layout.astro';
+
+const reader = createReader(process.cwd(), keystaticConfig);
+const profile = await reader.singletons.profile.readOrThrow();
+const avatar = profile.avatar ?? '/images/icons/Professional%20Portrait.png';
+---
+
+<Layout title={`${profile.name} — Links`}>
+  <main class="version-page version-two paper-bg">
+    <nav class="version-nav" aria-label="Page versions">
+      <a href="/" class="version-link">Original</a>
+      <a href="/version-1" class="version-link">Version 1</a>
+      <a href="/version-2" class="version-link active" aria-current="page">Version 2</a>
+    </nav>
+
+    <section class="profile-panel">
+      <div class="profile-heading">
+        <img src={avatar} alt="" class="profile-avatar" />
+        <h1 class="profile-name">{profile.name}</h1>
+      </div>
+
+      <p class="profile-bio">{profile.bio}</p>
+
+      <ul class="profile-links">
+        {profile.links.map((link) => (
+          <li>
+            <a href={link.href} class="link">
+              <span>{link.label}</span>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .version-two {
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 72px 20px 64px;
+    background-image: url("/images/icons/paper-texture.jpg");
+    background-repeat: repeat;
+  }
+
+  .version-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .version-link {
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #072c53;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .version-link.active {
+    border-color: #072c53;
+  }
+
+  .profile-heading {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .profile-avatar {
+    width: 112px;
+    height: 112px;
+    border: 2px solid #072c53;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .profile-name {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.05;
+  }
+
+  .profile-bio {
+    margin: 24px 0 0;
+    color: #072c53;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .profile-links {
+    display: grid;
+    gap: 12px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .profile-links .link {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    border: 2px solid #072c53;
+    background: rgba(215,228,234,.72);
+    color: #072c53;
+    font-family: "Bespoke Sans", sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+  }
+
+  .profile-links .link:hover {
+    background: #072c53;
+    color: #D7E4EA;
+  }
+
+  .profile-links .link:focus-visible,
+  .version-link:focus-visible {
+    outline: 3px solid #072c53;
+    outline-offset: 3px;
+  }
+
+  .link-arrow {
+    font-size: 18px;
+  }
+
+  @media (max-width: 420px) {
+    .profile-heading {
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+    }
+
+    .profile-avatar {
+      width: 96px;
+      height: 96px;
+    }
+  }
+</style>

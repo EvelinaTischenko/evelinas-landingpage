@@ -26,9 +26,14 @@ body {
   font-weight: 500;
 }
 
-.paper-bg {
-  /* background-color: #f3ead7; */
-  background-image: url("public/images/icons/paper-texture.jpg");
-  background-repeat: repeat;
-  /* background-blend-mode: multiply; */
+.container {
+  display: flex;
+  gap: 20px; 
 }
+
+.sidebar {
+  flex: 1; 
+}
+
+.mcontent {
+  flex: 1; }

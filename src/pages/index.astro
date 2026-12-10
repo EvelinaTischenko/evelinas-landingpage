@@ -18,15 +18,18 @@ const profile = await reader.singletons.profile.readOrThrow();
 
 // The avatar is optional in the admin. Keystatic stores an uploaded image as a
 // public path like /images/avatar/me.jpg; when none is set, use a placeholder.
-const avatar = profile.avatar ?? 'public/images/icons/Professional Portrait.png';
+const avatar = profile.avatar ?? '/images/icons/Professional%20Portrait.png';
 ---
 
 {/* Layout provides <html>, <head> and the styled <body>; the <title> is passed as a prop. */}
 <Layout title={`${profile.name} — Links`}>
-  {/* A single narrow, centred column that works on phones and wide screens alike. */}
-  <main class="paper-bg mx-auto max-w-md px-5 py-16 text-center">
+  <div class="container mx-auto w-4xl py-34">
+  <div class="sidebar mx-auto max-w-md place-content-center">
+    <img src={avatar} alt="Evelina's Portrait" class="mx-auto max-w-md size-116 place-content-center" />
     {/* alt="" marks the avatar as decorative: the name right below already identifies the person. */}
-    <img src={avatar} alt="" class="mx-auto size-70" />
+  </div>
+  <main class=" mcontent mx-auto max-w-md px-5 py-16 text-center">
+    
     <h1 class="profile-name mt-4 text-4xl font-semibold">{profile.name}</h1>
     <p class="mt-1 text-sm text-blue-950 light:text-neutral-400">{profile.bio}</p>
 
@@ -49,4 +52,5 @@ const avatar = profile.avatar ?? 'public/images/icons/Professional Portrait.png'
       ))}
     </ul>
   </main>
+  </div>
 </Layout>
